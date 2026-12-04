@@ -1025,6 +1025,38 @@ summary:focus-visible {
   margin: 24px 0 8px;
 }
 
+.formulario-acceso .opcion-sesion,
+.formulario-renovar-sesion .opcion-sesion {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 44px;
+  margin: 18px 0 0;
+  cursor: pointer;
+}
+
+.opcion-sesion input[type=checkbox] {
+  flex: 0 0 20px;
+  margin: 3px 0 0;
+}
+
+.opcion-sesion span {
+  display: grid;
+  gap: 4px;
+}
+
+.opcion-sesion strong {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.opcion-sesion small {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--secundario);
+}
+
 .campo-clave {
   position: relative;
 }

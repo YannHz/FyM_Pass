@@ -17,13 +17,13 @@ rutas = APIRouter(prefix="/api", tags=["Acceso"])
 
 
 @rutas.post("/acceso/cambiar-clave", dependencies=[Depends(validar_peticion), Depends(limitar_intentos)])
-def cambiar_clave(datos: CambioClave, respuesta: Response,
+def cambiar_clave(datos: CambioClave, respuesta: Response, request: Request,
                   usuario: Usuario = Depends(obtener_usuario),
                   base: Session = Depends(obtener_base_datos)):
-    identidad, token = servicios.cambiar_clave(datos, usuario, RepositorioAcceso(base))
+    identidad, token = servicios.cambiar_clave(datos, usuario, RepositorioAcceso(base), request.cookies.get("fym_sesion", ""))
     respuesta.set_cookie("fym_sesion", token, httponly=True,
                         secure=configuracion.cookie_segura, samesite="strict",
-                        max_age=28800, path="/api")
+                        max_age=configuracion.duracion_sesion_dias * 24 * 60 * 60, path="/api")
     respuesta.headers["Cache-Control"] = "no-store"
     return identidad
 
@@ -49,7 +49,7 @@ def iniciar_sesion(
         httponly=True,
         secure=configuracion.cookie_segura,
         samesite="strict",
-        max_age=28800,
+        max_age=configuracion.duracion_sesion_dias * 24 * 60 * 60,
         path="/api",
     )
     respuesta.headers["Cache-Control"] = "no-store"
@@ -59,12 +59,13 @@ def iniciar_sesion(
 @rutas.get("/acceso/actual")
 def consultar_sesion(
     respuesta: Response,
+    request: Request,
     usuario: Usuario = Depends(obtener_usuario),
     base: Session = Depends(obtener_base_datos),
 ):
     respuesta.headers["Cache-Control"] = "no-store"
     return servicios.consultar_sesion(
-        usuario=usuario, repositorio=RepositorioAcceso(base)
+        usuario=usuario, repositorio=RepositorioAcceso(base), token=request.cookies.get("fym_sesion", "")
     )
 
 

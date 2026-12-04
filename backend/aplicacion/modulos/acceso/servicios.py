@@ -16,7 +16,7 @@ from ...config import configuracion
 hash_ficticio = generar_hash_clave(secrets.token_urlsafe(32))
 
 
-def describir_usuario(repositorio: RepositorioAcceso, usuario: Usuario):
+def describir_usuario(repositorio: RepositorioAcceso, usuario: Usuario, mantener_sesion: bool = False):
     persona = repositorio.obtener_persona(usuario.persona_id)
     rol = repositorio.obtener_rol(persona.rol_id)
     sede = repositorio.obtener_sede(persona.sede_id)
@@ -29,6 +29,7 @@ def describir_usuario(repositorio: RepositorioAcceso, usuario: Usuario):
         "id": usuario.id,
         "debe_cambiar_clave": usuario.debe_cambiar_clave,
         "inactividad_minutos": configuracion.inactividad_minutos,
+        "mantener_sesion": mantener_sesion,
         "usuario": usuario.nombre_usuario,
         "iniciales": iniciales_persona(persona),
         "nombre": f"{persona.nombres} {persona.apellidos}",
@@ -43,7 +44,7 @@ def obtener_usuario(token: str, repositorio: RepositorioAcceso):
     if not token or len(token) > 128:
         raise ErrorAplicacion(401, "Inicia sesión para continuar.")
     sesion = repositorio.sesion_vigente(obtener_hora_utc(), token)
-    if sesion and obtener_hora_utc() - sesion.ultima_actividad > timedelta(minutes=configuracion.inactividad_minutos):
+    if sesion and not sesion.mantener_sesion and obtener_hora_utc() - sesion.ultima_actividad > timedelta(minutes=configuracion.inactividad_minutos):
         repositorio.eliminar(sesion)
         repositorio.confirmar()
         raise ErrorAplicacion(401, "Tu sesión terminó por inactividad.")
@@ -108,20 +109,24 @@ def iniciar_sesion(
         SesionAcceso(
             usuario_id=usuario.id,
             token_hash=resumir_token(token),
-            vence_en=obtener_hora_utc() + timedelta(hours=8),
+            mantener_sesion=datos.mantener_sesion,
+            vence_en=obtener_hora_utc() + timedelta(days=configuracion.duracion_sesion_dias),
         )
     )
     proteccion.registrar(repositorio._base, "acceso_correcto", usuario)
     repositorio.confirmar()
-    return (describir_usuario(repositorio, usuario), token)
+    return (describir_usuario(repositorio, usuario, datos.mantener_sesion), token)
 
 
-def consultar_sesion(usuario: Usuario = None, repositorio: RepositorioAcceso = None):
-    return describir_usuario(repositorio, usuario)
+def consultar_sesion(usuario: Usuario = None, repositorio: RepositorioAcceso = None, token: str = ""):
+    sesion = repositorio.sesion_por_token(token)
+    return describir_usuario(repositorio, usuario, sesion.mantener_sesion if sesion else False)
 
 
-def cambiar_clave(datos, usuario, repositorio):
+def cambiar_clave(datos, usuario, repositorio, anterior: str = ""):
     usuario = repositorio.bloquear_usuario(usuario)
+    sesion_anterior = repositorio.sesion_por_token(anterior)
+    mantener_sesion = sesion_anterior.mantener_sesion if sesion_anterior else False
     if not usuario.debe_cambiar_clave:
         proteccion.reautenticar(repositorio._base, usuario, datos.actual)
     elif not usuario.clave_temporal_vence or usuario.clave_temporal_vence <= obtener_hora_utc():
@@ -143,10 +148,11 @@ def cambiar_clave(datos, usuario, repositorio):
     token = secrets.token_urlsafe(32)
     repositorio.agregar(SesionAcceso(
         usuario_id=usuario.id, token_hash=resumir_token(token),
-        vence_en=obtener_hora_utc() + timedelta(hours=8),
+        mantener_sesion=mantener_sesion,
+        vence_en=obtener_hora_utc() + timedelta(days=configuracion.duracion_sesion_dias),
     ))
     repositorio.confirmar()
-    return describir_usuario(repositorio, usuario), token
+    return describir_usuario(repositorio, usuario, mantener_sesion), token
 
 
 def cerrar_sesion(token: str, repositorio: RepositorioAcceso):

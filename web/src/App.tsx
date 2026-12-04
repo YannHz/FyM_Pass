@@ -25,13 +25,34 @@ type Usuario = {
   destino: string;
   debe_cambiar_clave: boolean;
   inactividad_minutos: number;
+  mantener_sesion: boolean;
 };
+
+function OpcionSesion({ identificador, valor, alCambiar, deshabilitado }: {
+  identificador: string;
+  valor: boolean;
+  alCambiar: (valor: boolean) => void;
+  deshabilitado: boolean;
+}) {
+  return (
+    <label className="opcion-sesion" htmlFor={identificador}>
+      <input id={identificador} name="mantener_sesion" type="checkbox"
+        checked={valor} onChange={(evento) => alCambiar(evento.target.checked)} disabled={deshabilitado} />
+      <span>
+        <strong>Mantener sesión iniciada</strong>
+        <small>Hasta 15 días. Úsalo solo en tu dispositivo.</small>
+      </span>
+    </label>
+  );
+}
+
 export function Aplicacion() {
   const [usuario, establecerUsuario] = useState<Usuario | null>(null);
   const [cargando, establecerCargando] = useState(true);
   const [ocupado, establecerOcupado] = useState(false);
   const [nombre, establecerNombre] = useState("");
   const [clave, establecerClave] = useState("");
+  const [mantenerSesion, establecerMantenerSesion] = useState(false);
   const [error, establecerError] = useState("");
   const [caducada, establecerCaducada] = useState(false);
   const [seguridad, mostrarSeguridad] = useState(false);
@@ -56,7 +77,8 @@ export function Aplicacion() {
     window.addEventListener("pointerdown", registrar);
     window.addEventListener("keydown", registrar);
     const reloj = setInterval(() => {
-      const minutos = usuario.inactividad_minutos || 30;
+      if (usuario.mantener_sesion) return;
+      const minutos = usuario.inactividad_minutos || 120;
       const restante = minutos * 60000 - (Date.now() - ultima);
       mostrarAvisoInactividad(restante <= 120000);
       if (restante <= 0) {
@@ -64,7 +86,7 @@ export function Aplicacion() {
       }
     }, 10000);
     return () => { clearInterval(reloj); window.removeEventListener("pointerdown", registrar); window.removeEventListener("keydown", registrar); };
-  }, [usuario?.id, caducada]);
+  }, [usuario?.id, usuario?.mantener_sesion, caducada]);
   useEffect(() => {
     const cambiar = () => {
       establecerUsuario(actual => actual ? { ...actual, debe_cambiar_clave: true } : actual);
@@ -123,9 +145,11 @@ export function Aplicacion() {
         body: JSON.stringify({
           usuario: caducada && usuario ? usuario.usuario : nombre,
           clave,
+          mantener_sesion: mantenerSesion,
         }),
       });
       establecerClave("");
+      establecerMantenerSesion(false);
 
       if (caducada) {
         establecerUsuario(datos);
@@ -152,6 +176,7 @@ export function Aplicacion() {
       establecerCaducada(false);
       establecerClave("");
       establecerNombre("");
+      establecerMantenerSesion(false);
       window.history.replaceState(null, "", "/acceso");
     } catch {
       establecerError(
@@ -231,6 +256,8 @@ export function Aplicacion() {
             <label htmlFor="clave">Contraseña</label>
             <CampoClave id="clave" nombre="password" etiqueta="contraseña" valor={clave}
               alCambiar={establecerClave} autocompletar="current-password" deshabilitado={ocupado} />
+            <OpcionSesion identificador="mantener-sesion" valor={mantenerSesion}
+              alCambiar={establecerMantenerSesion} deshabilitado={ocupado} />
             {error && (
               <p role="alert" className="error">
                 {error}
@@ -330,6 +357,8 @@ export function Aplicacion() {
             <label htmlFor="clave-renovar">Contraseña</label>
             <CampoClave id="clave-renovar" nombre="password" etiqueta="contraseña" valor={clave}
               alCambiar={establecerClave} autocompletar="current-password" deshabilitado={ocupado} enfocar />
+            <OpcionSesion identificador="mantener-sesion-renovar" valor={mantenerSesion}
+              alCambiar={establecerMantenerSesion} deshabilitado={ocupado} />
             {error && (
               <p className="aviso error" role="alert">
                 {error}

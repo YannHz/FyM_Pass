@@ -153,6 +153,7 @@ export function CentroSeguridad({
                 {sesiones.map((s) => (
                   <li key={s.id}>
                     <strong>{s.actual ? "Esta sesión" : "Otra sesión"}</strong>{" "}
+                    · {s.mantener_sesion ? "Sesión mantenida en dispositivo personal" : "Caduca tras 2 horas sin actividad"}{" "}
                     · Inicio: {new Date(s.creada).toLocaleString("es-PE")} ·
                     Última actividad:{" "}
                     {new Date(s.actividad).toLocaleString("es-PE")}

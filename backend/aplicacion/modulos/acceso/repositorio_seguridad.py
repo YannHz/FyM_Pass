@@ -5,9 +5,10 @@ import re
 import secrets
 import time
 from fastapi import APIRouter, Depends, Request, Response
-from sqlalchemy import select, delete, func
+from sqlalchemy import select, delete, func, or_
 from sqlalchemy.orm import Session
 from pydantic import BaseModel, Field
+from ...config import configuracion
 from ...compartido.dependencias import obtener_usuario, administrador, obtener_base_datos, validar_peticion, limitar_intentos
 from ...compartido.errores import ErrorAplicacion
 from ...models import Usuario, Persona, SesionAcceso, EventoSeguridad, obtener_hora_utc
@@ -34,7 +35,7 @@ def actividad(request: Request, usuario=Depends(obtener_usuario), base: Session=
 def sesiones(request: Request, usuario=Depends(obtener_usuario), base: Session=Depends(obtener_base_datos)):
     actual = resumir_token(request.cookies.get('fym_sesion', ''))
     ahora = obtener_hora_utc()
-    return [{'id': s.id, 'actual': s.token_hash == actual, 'creada': fecha_iso(s.creada_en), 'vence': fecha_iso(s.vence_en), 'actividad': fecha_iso(s.ultima_actividad)} for s in base.scalars(select(SesionAcceso).where(SesionAcceso.usuario_id == usuario.id, SesionAcceso.vence_en > ahora, SesionAcceso.ultima_actividad > ahora - timedelta(minutes=30))).all()]
+    return [{'id': s.id, 'actual': s.token_hash == actual, 'creada': fecha_iso(s.creada_en), 'vence': fecha_iso(s.vence_en), 'actividad': fecha_iso(s.ultima_actividad), 'mantener_sesion': s.mantener_sesion} for s in base.scalars(select(SesionAcceso).where(SesionAcceso.usuario_id == usuario.id, SesionAcceso.vence_en > ahora, or_(SesionAcceso.mantener_sesion.is_(True), SesionAcceso.ultima_actividad > ahora - timedelta(minutes=configuracion.inactividad_minutos)))).all()]
 
 def cerrar_otras(datos: Reautenticacion, request: Request, usuario=Depends(obtener_usuario), base: Session=Depends(obtener_base_datos)):
     proteccion.reautenticar(base, usuario, datos.actual)

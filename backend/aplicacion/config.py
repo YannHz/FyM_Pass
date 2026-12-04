@@ -5,7 +5,8 @@ class Configuracion(BaseSettings):
     produccion: bool = False
     clave_qr: str = ""
     cookie_segura: bool = False
-    inactividad_minutos: int = 30
+    inactividad_minutos: int = 120
+    duracion_sesion_dias: int = 15
     # habilitar solo cuando nginx u otro proxy entrega la IP real en X-Forwarded-For
     proxy_confiable: bool = False
     bd_host: str = "127.0.0.1"

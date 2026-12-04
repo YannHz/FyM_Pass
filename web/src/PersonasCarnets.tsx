@@ -56,8 +56,7 @@ export function PersonasCarnets({
 }) {
   const [buscar, cambiarBuscar] = useState(""),
     [rol, cambiarRol] = useState(""),
-    [estado, cambiarEstado] = useState(""),
-    [cuenta, cambiarCuenta] = useState("");
+    [estado, cambiarEstado] = useState("activos");
   const [personaPendiente, cambiarPersonaPendiente] = useState<Registro | null>(null);
   const [ocupado, cambiarOcupado] = useState(false);
   const [error, cambiarError] = useState("");
@@ -73,16 +72,17 @@ export function PersonasCarnets({
     finally { cambiarOcupado(false); }
   }
   const personas: Registro[] = catalogo.personas;
-  const filtradas = personas
+  const personasEstado = personas.filter(
+    (persona) => Boolean(persona.activa) === (estado === "activos"),
+  );
+  const filtradas = personasEstado
     .filter(
       (persona) =>
         (!buscar ||
           normalizar(
             `${persona.nombre} ${persona.codigo} ${persona.documento || ""} ${persona.nombre_usuario || ""}`,
           ).includes(normalizar(buscar))) &&
-        (!rol || persona.rol_codigo === rol) &&
-        (!estado || Boolean(persona.activa) === (estado === "activos")) &&
-        (!cuenta || Boolean(persona.nombre_usuario) === (cuenta === "con")),
+        (!rol || persona.rol_codigo === rol),
     )
     .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
   function seleccionarRol(valor: string) {
@@ -91,8 +91,7 @@ export function PersonasCarnets({
   function limpiar() {
     cambiarBuscar("");
     cambiarRol("");
-    cambiarEstado("");
-    cambiarCuenta("");
+    cambiarEstado("activos");
   }
   return (
     <div className="personas-carnets">
@@ -104,7 +103,8 @@ export function PersonasCarnets({
         >
           <ContactRound size={22} aria-hidden="true" />
           <span>
-            Todas las personas<strong>{personas.length}</strong>
+            {estado === "activos" ? "Personas activas" : "Personas desactivadas"}
+            <strong>{personasEstado.length}</strong>
           </span>
         </button>
         {roles.map((dato) => (
@@ -121,7 +121,7 @@ export function PersonasCarnets({
               {dato.nombre}
               <strong>
                 {
-                  personas.filter(
+                  personasEstado.filter(
                     (persona) => persona.rol_codigo === dato.codigo,
                   ).length
                 }
@@ -164,27 +164,16 @@ export function PersonasCarnets({
             valor={estado}
             alCambiar={cambiarEstado}
             opciones={[
-              { valor: "", texto: "Todos los estados" },
               { valor: "activos", texto: "Activos" },
               { valor: "inactivos", texto: "Desactivados" },
-            ]}
-          />
-          <SelectorFiltro
-            etiqueta="Cuenta de acceso"
-            valor={cuenta}
-            alCambiar={cambiarCuenta}
-            opciones={[
-              { valor: "", texto: "Todas las cuentas" },
-              { valor: "con", texto: "Con cuenta" },
-              { valor: "sin", texto: "Sin cuenta" },
             ]}
           />
         </div>
         <div className="resultados-directorio">
           <span>
-            {filtradas.length} de {personas.length} personas
+            {filtradas.length} de {personasEstado.length} personas
           </span>
-          {(buscar || rol || estado || cuenta) && (
+          {(buscar || rol || estado !== "activos") && (
             <button className="boton-texto" onClick={limpiar}>
               Limpiar filtros
             </button>
@@ -309,8 +298,12 @@ export function PersonasCarnets({
           />
         ) : (
           <Vacio
-            titulo="No hay personas con estos filtros."
-            detalle="Prueba otro nombre, ID o estado, o limpia los filtros para volver al directorio."
+            titulo={estado === "inactivos" && !buscar && !rol
+              ? "No hay personas desactivadas."
+              : "No hay personas con estos filtros."}
+            detalle={estado === "inactivos" && !buscar && !rol
+              ? "Las personas dadas de baja aparecerán aquí."
+              : "Prueba otro nombre, ID o estado, o limpia los filtros para volver al directorio."}
           />
         )}
         <p className="nota">

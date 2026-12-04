@@ -132,6 +132,7 @@ class SesionAcceso(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     usuario_id: Mapped[int] = mapped_column(ForeignKey("usuarios.id", ondelete="CASCADE"))
     token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    mantener_sesion: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("0"))
     creada_en: Mapped[datetime] = mapped_column(DateTime, default=obtener_hora_utc)
     vence_en: Mapped[datetime] = mapped_column(DateTime, index=True)
     ultima_actividad: Mapped[datetime] = mapped_column(DateTime, default=obtener_hora_utc)
