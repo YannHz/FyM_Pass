@@ -18,6 +18,7 @@ from .modulos.diagnostico.rutas import rutas_salud
 avisos_registro = logging.getLogger("fym")
 
 
+# comprueba la configuracion de seguridad al iniciar la api
 @asynccontextmanager
 async def vigilar_configuracion(aplicacion_en_uso):
     if configuracion.produccion:
@@ -44,6 +45,7 @@ aplicacion = FastAPI(
     redoc_url=None if configuracion.produccion else "/redoc",
     openapi_url=None if configuracion.produccion else "/openapi.json",
 )
+# solicitudes api -> rutas -> servicios -> repositorios -> mysql
 for enrutador in (
     rutas_salud,
     rutas,

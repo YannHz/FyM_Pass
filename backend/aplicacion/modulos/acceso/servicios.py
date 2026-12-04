@@ -41,6 +41,7 @@ def describir_usuario(repositorio: RepositorioAcceso, usuario: Usuario, mantener
 
 
 def obtener_usuario(token: str, repositorio: RepositorioAcceso):
+    # la sesion elegida omite inactividad pero conserva vencimiento absoluto
     if not token or len(token) > 128:
         raise ErrorAplicacion(401, "Inicia sesión para continuar.")
     sesion = repositorio.sesion_vigente(obtener_hora_utc(), token)
@@ -70,6 +71,7 @@ def obtener_encargado(usuario: Usuario = None):
     return usuario
 
 
+# comprueba credenciales y crea una sesion con plazo absoluto
 def iniciar_sesion(
     datos: Credenciales, anterior: str | None, repositorio: RepositorioAcceso = None
 ):
@@ -118,11 +120,13 @@ def iniciar_sesion(
     return (describir_usuario(repositorio, usuario, datos.mantener_sesion), token)
 
 
+# recupera la preferencia de la sesion abierta
 def consultar_sesion(usuario: Usuario = None, repositorio: RepositorioAcceso = None, token: str = ""):
     sesion = repositorio.sesion_por_token(token)
     return describir_usuario(repositorio, usuario, sesion.mantener_sesion if sesion else False)
 
 
+# cambia la clave y conserva la preferencia del dispositivo
 def cambiar_clave(datos, usuario, repositorio, anterior: str = ""):
     usuario = repositorio.bloquear_usuario(usuario)
     sesion_anterior = repositorio.sesion_por_token(anterior)

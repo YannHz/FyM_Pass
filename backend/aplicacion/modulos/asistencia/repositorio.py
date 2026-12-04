@@ -13,6 +13,7 @@ from ...seguridad import resumir_token
 from ...compartido.repositorio import RepositorioBase
 
 
+# consulta puestos personas marcados y eventos de lectura
 class RepositorioAsistencia(RepositorioBase):
 
     def cuenta_persona(self, persona):

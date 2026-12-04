@@ -15,6 +15,7 @@ from .dependencias import obtener_puesto
 rutas_asistencia = APIRouter(prefix="/api", tags=["Asistencia"])
 
 
+# peticiones qr -> servicio de asistencia -> resultado de marcado
 @rutas_asistencia.get("/asistencia/punto")
 def consultar_punto(
     usuario: Usuario = Depends(obtener_encargado),
@@ -89,6 +90,7 @@ def leer_carne(
     puesto: PuestoAbierto = Depends(obtener_puesto),
     base: Session = Depends(obtener_base_datos),
 ):
+    # qr del carnet -> servicio de asistencia -> marcado o rechazo
     return servicios.leer_carne(
         datos=datos, puesto=puesto, repositorio=RepositorioAsistencia(base)
     )

@@ -131,7 +131,7 @@ const navegacion: {
     titulo: "Justificaciones",
     icono: FileCheck2,
     grupo: "Gestión",
-    descripcion: "Busca tardanzas e inasistencias y registra su justificación.",
+    descripcion: "Consulta tardanzas, inasistencias y sus justificaciones.",
   },
   {
     id: "personas",
@@ -433,6 +433,7 @@ function Expediente({
     </Dialogo>
   );
 }
+// muestra la navegacion y los datos del panel administrativo
 export function PanelAdministrativo({
   usuario,
   alCerrar,
@@ -805,7 +806,7 @@ export function PanelAdministrativo({
                 minimo: 0,
                 maximo: 1440,
                 ayuda:
-                  "Cuenta desde la entrada prevista. Se aplica si no hay marcado; una entrada posterior se registra.",
+                  "Cuenta desde la entrada prevista. Sin una entrada registrada, un intento posterior al límite se rechaza.",
               },
             ]
           : [

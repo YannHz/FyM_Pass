@@ -23,6 +23,7 @@ const meses = [
   "Diciembre",
 ];
 const diasSemana = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+// devuelve la fecha actual en la zona horaria del instituto
 function fechaActual() {
   return new Intl.DateTimeFormat("sv-SE", {
     timeZone: "America/Lima",

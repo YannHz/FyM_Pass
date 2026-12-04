@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field, ConfigDict, field_validator, model_valida
 import re
 
 
+# valida entradas del catalogo horarios reglas y reportes
 class Formulario(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 

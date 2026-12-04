@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { prepararAplicacionInstalable } from "./pwa";
 
+// desarrollo local -> api en puerto 8000, compilacion -> recursos pwa
 export default defineConfig({
   build: {
     sourcemap: false,

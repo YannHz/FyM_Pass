@@ -42,6 +42,7 @@ export type Formulario = {
   alGuardar?: (respuesta: Registro, datos: Registro) => void;
   actualizar?: (datos: Registro) => Registro;
 };
+// reune campos y validaciones para registrar personas
 export function FormularioGestion({
   formulario,
   cerrar,

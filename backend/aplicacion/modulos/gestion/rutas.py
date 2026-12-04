@@ -41,6 +41,7 @@ rutas_gestion = APIRouter(
 )
 
 
+# pide al servicio el catalogo visible para el encargado
 @rutas_gestion.get("/catalogo")
 def consultar_catalogo(
     usuario: Usuario = Depends(obtener_encargado),

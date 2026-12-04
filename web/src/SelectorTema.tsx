@@ -5,6 +5,7 @@ type Tema = "claro" | "oscuro" | "automatico";
 const clave = "fym_tema";
 const eventoTema = "fym-cambio-tema";
 
+// recupera el tema guardado o usa la preferencia del sistema
 function leerTema(): Tema {
   try {
     const valor = localStorage.getItem(clave);

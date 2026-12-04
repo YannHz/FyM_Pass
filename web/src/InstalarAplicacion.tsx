@@ -2,6 +2,7 @@ import { useSyncExternalStore } from "react";
 import { Download } from "lucide-react";
 import { obtenerInstalacion, observarInstalacion, solicitarInstalacion } from "./instalacionPwa";
 
+// muestra la opcion de instalar la aplicacion
 export function InstalarAplicacion() {
   const { disponible, instalada, ocupada, aviso } = useSyncExternalStore(
     observarInstalacion, obtenerInstalacion,

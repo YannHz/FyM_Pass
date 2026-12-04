@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { consultar } from "./servicio";
 
+// resume el estado diario de asistencia del personal
 export function EstadoJornada({ revision }: { revision: number }) {
   const [ahora, establecerAhora] = useState(() => new Date());
   const [estado, establecerEstado] = useState<

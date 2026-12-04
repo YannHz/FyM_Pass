@@ -29,6 +29,7 @@ function fechaBreve(fecha: string) {
     timeZone: "UTC",
   }).format(new Date(fecha + "T12:00:00Z"));
 }
+// consulta y exporta periodos de asistencia
 export function ReportesAsistencia({
   catalogo,
   revision,

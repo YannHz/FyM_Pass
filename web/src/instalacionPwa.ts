@@ -20,6 +20,7 @@ export function observarInstalacion(oyente: () => void) {
 
 export function obtenerInstalacion() { return estado; }
 
+// observa y solicita la instalacion de la aplicacion web
 export function iniciarInstalacionPwa() {
   if (iniciada) return;
   iniciada = true;

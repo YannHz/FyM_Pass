@@ -46,6 +46,7 @@ function OpcionSesion({ identificador, valor, alCambiar, deshabilitado }: {
   );
 }
 
+// decide entre acceso cambio de clave y vista autorizada
 export function Aplicacion() {
   const [usuario, establecerUsuario] = useState<Usuario | null>(null);
   const [cargando, establecerCargando] = useState(true);
@@ -104,6 +105,7 @@ export function Aplicacion() {
         datos.debe_cambiar_clave ? "/cambiar-clave" : datos.destino + window.location.hash,
       );
   }
+  // al abrir la app se recupera la preferencia de la sesion desde la api
   useEffect(() => {
     fetch("/api/acceso/actual", {
       credentials: "same-origin",

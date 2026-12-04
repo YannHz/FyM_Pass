@@ -196,6 +196,7 @@ function JustificarIncidencia({
     </Dialogo>
   );
 }
+// lista incidencias y restringe su resolucion al administrador
 export function Justificaciones({
   administrador,
   revision,

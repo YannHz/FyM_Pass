@@ -8,10 +8,12 @@ from argon2.exceptions import VerificationError, InvalidHashError
 hasheador = PasswordHasher(time_cost=3, memory_cost=65536, parallelism=1)
 
 
+# guarda un verificador en lugar de la clave original
 def generar_hash_clave(clave: str) -> str:
     return hasheador.hash(clave)
 
 
+# compara la clave recibida con su verificador
 def verificar_clave(clave: str, valor: str) -> bool:
     if valor.startswith("$argon2id$"):
         try:

@@ -1,3 +1,4 @@
+# define errores de negocio y persistencia para la api
 class ErrorAplicacion(Exception):
     def __init__(self, codigo, mensaje):
         super().__init__(mensaje)

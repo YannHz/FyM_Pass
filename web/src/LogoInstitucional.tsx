@@ -1,3 +1,4 @@
+// presenta las variantes del logo institucional
 export function LogoInstitucional({
   clase = "",
   decorativo = false,

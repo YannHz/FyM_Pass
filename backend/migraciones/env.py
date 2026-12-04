@@ -9,6 +9,7 @@ if os.environ.get("FYM_MIGRACION") == "1":
     motor = create_engine(motor.url.set(username=datos["usuario"], password=datos["clave"]))
 from aplicacion.models import Base
 
+# prepara las migraciones sin abrir una conexion
 def migrar_sin_conexion():
     context.configure(url=motor.url, target_metadata=Base.metadata, literal_binds=True, dialect_opts={"paramstyle": "named"})
     with context.begin_transaction():

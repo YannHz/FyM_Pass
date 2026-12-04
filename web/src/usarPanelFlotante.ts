@@ -6,6 +6,7 @@ import {
   type RefObject,
 } from "react";
 
+// situa y cierra paneles flotantes accesibles
 export function usarPanelFlotante(
   abierto: boolean,
   boton: RefObject<HTMLElement | null>,

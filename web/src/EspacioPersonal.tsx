@@ -3,6 +3,7 @@ import { CalendarDays, QrCode } from "lucide-react";
 import { CarneVirtual } from "./CarneVirtual";
 import { MisAsistencias } from "./MisAsistencias";
 
+// reune carnet y asistencias de la cuenta personal
 export function EspacioPersonal() {
   const [seccion, establecerSeccion] = useState(() =>
     location.hash === "#asistencias" ? "asistencias" : "carne",

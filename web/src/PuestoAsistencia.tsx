@@ -15,6 +15,7 @@ type Estado = {
   camara: boolean;
   movil: boolean;
 };
+// sincroniza el qr temporal y los eventos del puesto
 export function PuestoAsistencia() {
   const [token] = useState(() => {
     const nuevo = new URLSearchParams(window.location.hash.slice(1)).get(
@@ -53,6 +54,7 @@ export function PuestoAsistencia() {
       }
     };
     let consultaEnCurso = false;
+    // eventos del servidor -> cola local -> confirmacion visible en el puesto
     const actualizar = async () => {
       if (consultaEnCurso) return;
       consultaEnCurso = true;

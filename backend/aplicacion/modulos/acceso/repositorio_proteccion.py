@@ -12,6 +12,7 @@ from ...compartido.credenciales import clave_inicial_persona
 
 
 
+# guarda un evento de seguridad asociado a una cuenta
 def registrar(base, accion, usuario=None, detalle="", sede_id=None):
     persona = base.get(Persona, usuario.persona_id) if usuario else None
     base.add(EventoSeguridad(usuario_id=usuario.id if usuario else None,

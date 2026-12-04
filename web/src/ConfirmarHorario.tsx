@@ -4,6 +4,7 @@ import { Dialogo, type Registro } from "./componentesGestion";
 import { consultar } from "./servicio";
 import { resumenHorario } from "./EditorHorario";
 
+// confirma los cambios de horario antes de guardarlos
 export function ConfirmarHorario({
   horario,
   personas,

@@ -18,6 +18,7 @@ def resumen_md5(archivo: Path) -> str:
     return calculo.hexdigest()
 
 
+# verifica el contenido cifrado despues de subirlo
 def coincide_con_remoto(ejecutable: str, remoto: str, configuracion: Path, archivo: Path) -> bool:
     calculo = hashlib.sha256()
     proceso = subprocess.Popen(

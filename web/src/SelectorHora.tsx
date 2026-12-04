@@ -5,6 +5,7 @@ export function formatearHora(valor: string) {
   return `${hora % 12 || 12}:${String(minuto).padStart(2, "0")} ${hora >= 12 ? "p. m." : "a. m."}`;
 }
 
+// elige una hora valida para el horario
 export function SelectorHora({
   valor,
   alCambiar,

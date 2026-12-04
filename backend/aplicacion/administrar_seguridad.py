@@ -15,6 +15,7 @@ raiz = Path(__file__).resolve().parents[1]
 carpeta = raiz / "archivos/seguridad"
 
 
+# protege los permisos de archivos privados
 def proteger(archivo):
     if os.name == "nt":
         identidad = subprocess.check_output(["whoami"], text=True).strip()

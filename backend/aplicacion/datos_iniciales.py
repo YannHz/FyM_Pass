@@ -52,6 +52,7 @@ DOCENTES = [
     ("Teresa Beatriz", "Castro Salas", "teresacastro"),
 ]
 
+# retira registros previos antes de una carga inicial explicita
 def reemplazar_personas(base):
     # conserva los catalogos y retira primero las referencias a las cuentas antiguas
     for modelo in (

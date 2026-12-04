@@ -43,6 +43,7 @@ if (
   });
 }
 
+// entrada web -> puesto de asistencia o aplicacion principal
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     {window.location.pathname === "/puesto" ? (

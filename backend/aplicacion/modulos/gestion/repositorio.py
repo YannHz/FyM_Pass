@@ -20,6 +20,7 @@ from ...models import (
 from ...compartido.repositorio import RepositorioBase
 
 
+# consulta el catalogo y los historiales administrativos
 class RepositorioGestion(RepositorioBase):
 
     def usuario_disponible(self, nombre):

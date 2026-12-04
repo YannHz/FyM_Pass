@@ -15,6 +15,7 @@ def validar_fecha(repositorio, sede_id, fecha):
         raise ErrorAplicacion(422, "Elige una fecha desde hoy y dentro del próximo año.")
 
 
+# aplica el horario nuevo sin alterar fechas anteriores
 def asignar_desde(repositorio, persona, horario_id, fecha, horario_origen_id=None):
     validar_fecha(repositorio, persona.sede_id, fecha)
     asignaciones = repositorio.asignaciones_desde(fecha, persona)

@@ -27,6 +27,7 @@ export class ErrorSolicitud extends Error {
     this.name = "ErrorSolicitud";
   }
 }
+// vistas -> cliente http -> rutas api, unifica cabeceras y errores
 export async function solicitar(ruta: string, opciones: RequestInit = {}) {
   const escritura = !["GET", "HEAD"].includes(opciones.method || "GET");
   let respuesta: Response;

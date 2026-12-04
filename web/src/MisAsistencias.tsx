@@ -17,6 +17,7 @@ type Historial = {
   dias: Dia[];
 };
 
+// consulta el calendario de asistencias personales
 export function MisAsistencias() {
   const hoy = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/Lima",

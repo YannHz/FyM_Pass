@@ -7,6 +7,7 @@ from . import servicios
 rutas_salud = APIRouter()
 
 
+# expone rutas de salud para verificar api y base de datos
 @rutas_salud.get("/api/salud")
 def consultar_salud():
     return servicios.consultar_salud()

@@ -5,6 +5,7 @@ import { Check, ChevronDown } from "lucide-react";
 
 type Opcion = { valor: string; texto: string };
 
+// elige un valor de filtro con teclado o puntero
 export function SelectorFiltro({
   etiqueta,
   valor,

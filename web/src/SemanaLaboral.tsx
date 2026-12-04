@@ -16,6 +16,7 @@ const asignadaEn = (persona: Registro, horarioId: number | null, fecha: string) 
   horarioId !== null && (persona.asignaciones || []).some((asignacion: Registro) =>
     asignacion.horario_id === horarioId && asignacion.desde <= fecha && (!asignacion.hasta || asignacion.hasta >= fecha));
 
+// muestra y ajusta la semana de un horario
 export function SemanaLaboral({ tipo, catalogo, administrador, guardado, alModificar }: {
   tipo: string; catalogo: Registro; administrador: boolean;
   guardado: (mensaje: string) => void; alModificar: (valor: boolean) => void;

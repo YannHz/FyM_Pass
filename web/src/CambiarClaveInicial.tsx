@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { consultar } from "./servicio";
 import { CampoClave } from "./CampoClave";
 
+// pide una clave nueva al entrar con acceso temporal
 export function CambiarClaveInicial({ alCambiar, alCerrar, requiereActual = false }: {
   requiereActual?: boolean;
   alCambiar: (datos: any) => void; alCerrar: () => void;

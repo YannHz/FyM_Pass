@@ -1,6 +1,7 @@
 import { SelectorHora } from "./SelectorHora";
 import { diasHorario, resumenHorario, type Tramo } from "./EditorHorario";
 
+// configura las modalidades qr del puesto de asistencia
 export function ConfiguradorIngreso({
   tramos,
   cambiar,

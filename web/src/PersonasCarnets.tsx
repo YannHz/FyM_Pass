@@ -37,6 +37,7 @@ const roles = [
     icono: BriefcaseBusiness,
   },
 ];
+// separa perfiles activos de bajas y aplica permisos
 export function PersonasCarnets({
   catalogo,
   administrador,
@@ -72,6 +73,7 @@ export function PersonasCarnets({
     finally { cambiarOcupado(false); }
   }
   const personas: Registro[] = catalogo.personas;
+  // la baja permanece en el catalogo pero solo aparece en desactivados
   const personasEstado = personas.filter(
     (persona) => Boolean(persona.activa) === (estado === "activos"),
   );

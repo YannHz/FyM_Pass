@@ -15,6 +15,7 @@ MESES = ["", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Ag
 ESTADOS = {"Puntual": ("A", "E5F7E9", "176B2C"), "Tardanza": ("T", "FFF3DF", "8A4B00"), "Falta": ("F", "FFEBE9", "B42318"), "Justificado": ("J", "EDF3FF", AZUL), "Pendiente": ("P", "F2F2F7", "666666"), "No programado": ("—", "E9EDF5", "666666")}
 
 
+# convierte valores a texto seguro para la hoja de calculo
 def texto_seguro(valor):
     if isinstance(valor, str) and valor.startswith(("=", "+", "-", "@", "\t", "\r")):
         return "'" + valor

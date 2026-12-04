@@ -4,6 +4,7 @@ import { Dialogo, type Registro } from "./componentesGestion";
 import { SemanaLaboral } from "./SemanaLaboral";
 import "./HorariosLaborales.css";
 
+// organiza los horarios de docentes y administrativos
 export function HorariosLaborales({
   catalogo,
   administrador,

@@ -19,6 +19,7 @@ export function AvatarPersona({
     </div>
   );
 }
+// presenta el resultado visual de cada lectura de asistencia
 export function ConfirmacionMarcado({ evento }: { evento: Confirmacion }) {
   const resultado = evento.resultado.toLowerCase();
   const estado = !evento.aceptado

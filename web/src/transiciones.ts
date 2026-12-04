@@ -10,6 +10,7 @@ type DocumentoConTransicion = Document & {
 };
 let transicionActual: Transicion | undefined;
 
+// coordina cambios visuales entre vistas
 export function cambiarConTransicion(cambio: () => void) {
   const documento = document as DocumentoConTransicion;
   const reducirMovimiento = window.matchMedia?.(

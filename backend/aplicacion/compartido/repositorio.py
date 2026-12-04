@@ -23,6 +23,7 @@ from ..models import (
 from .errores import ConflictoPersistencia
 
 
+# convierte una fila del modelo en datos para la respuesta
 def datos_objeto(objeto):
     return {
         columna.name: getattr(objeto, columna.name)

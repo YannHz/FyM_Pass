@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { BrowserQRCodeReader, type IScannerControls } from "@zxing/browser";
 
+// captura y decodifica codigos qr con la camara
 export function LectorCamara({
   habilitada,
   bloqueada,

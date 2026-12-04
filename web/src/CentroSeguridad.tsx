@@ -6,6 +6,7 @@ import { CampoClave } from "./CampoClave";
 import "./Seguridad.css";
 
 type Datos = Record<string, any>;
+// presenta sesiones y acciones de proteccion de cuenta
 export function CentroSeguridad({
   alVolver,
   alActualizar,

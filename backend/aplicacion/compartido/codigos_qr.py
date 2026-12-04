@@ -4,6 +4,7 @@ from ..config import configuracion
 from .errores import ErrorAplicacion
 
 
+# firma el contenido qr para detectar cambios posteriores
 def firmar(valor: str):
     if len(configuracion.clave_qr) < 32:
         raise ErrorAplicacion(503, "Falta configurar la clave QR del servidor.")

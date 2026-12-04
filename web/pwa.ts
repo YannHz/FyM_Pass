@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { resolve, relative } from "node:path";
 import type { Plugin } from "vite";
 
+// compilacion web -> lista de archivos publicos para la instalacion pwa
 export function prepararAplicacionInstalable(): Plugin {
   let salida = "";
   let carpeta = "";

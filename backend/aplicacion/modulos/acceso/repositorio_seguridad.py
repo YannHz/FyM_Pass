@@ -19,6 +19,7 @@ from .repositorio import RepositorioAcceso
 rutas_seguridad = APIRouter(prefix='/api/seguridad', tags=['Seguridad'])
 
 
+# convierte fechas de seguridad al formato de respuesta
 def fecha_iso(fecha):
     return fecha.replace(tzinfo=timezone.utc).isoformat()
 

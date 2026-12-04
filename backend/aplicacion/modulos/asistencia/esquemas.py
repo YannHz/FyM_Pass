@@ -2,6 +2,7 @@ from uuid import UUID
 from pydantic import BaseModel, Field
 
 
+# valida opciones del puesto y lecturas de codigos qr
 class OpcionesPunto(BaseModel):
     camara_puesto_habilitada: bool
     escaneo_movil_habilitado: bool

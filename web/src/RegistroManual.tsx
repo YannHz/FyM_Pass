@@ -25,6 +25,7 @@ function normalizar(texto: string) {
     .trim();
 }
 
+// envia marcados manuales con el motivo indicado
 export function RegistroManual({ catalogo }: { catalogo: Registro }) {
   const [buscar, establecerBuscar] = useState("");
   const [persona, establecerPersona] = useState<Registro | null>(null);

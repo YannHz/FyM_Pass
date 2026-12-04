@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { ChevronDown } from "lucide-react";
 import { usarPanelFlotante } from "./usarPanelFlotante";
 
+// muestra acceso a cuenta seguridad y salida
 export function MenuCuenta({
   children,
   texto = "Cuenta",

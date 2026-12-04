@@ -129,6 +129,7 @@ def evaluar_manual(repositorio, persona, instante, tipo):
     return "Puntual" if local <= limite else "Tardanza"
 
 
+# reune personas horarios y reglas para el panel
 def consultar_catalogo(usuario: Usuario = None, repositorio: RepositorioGestion = None):
     sede = sede_usuario(repositorio, usuario)
     personas, roles_disponibles, cuentas, asignaciones, tarifas, horarios, tramos, bajas = repositorio.datos_del_catalogo(sede)
@@ -227,6 +228,7 @@ def consultar_catalogo(usuario: Usuario = None, repositorio: RepositorioGestion 
     }
 
 
+# crea o actualiza perfil y cuenta de acceso
 def guardar_persona(
     datos: DatosPersona, usuario: Usuario = None, repositorio: RepositorioGestion = None
 ):
@@ -341,6 +343,7 @@ def guardar_persona(
 
 
 
+# cierra asignaciones sin borrar el historial
 def cerrar_asignaciones(repositorio, asignaciones, fecha_corte):
     afectados = set()
     for asignacion in asignaciones:
@@ -355,6 +358,7 @@ def cerrar_asignaciones(repositorio, asignaciones, fecha_corte):
 
 
 def cambiar_estado_persona(identificador, activar, usuario, repositorio):
+    # la baja revoca el acceso y conserva el historial de asistencia
     administrador(usuario)
     persona = comprobar_persona(repositorio, usuario, identificador)
     if persona.id == usuario.persona_id:
@@ -453,6 +457,7 @@ def guardar_horario(
 
 
 
+# aplica un horario desde la fecha indicada
 def asignar_horario_laboral(datos, usuario=None, repositorio=None, confirmar_cambios=True):
     sede = sede_usuario(repositorio, usuario)
     comprobar_horario(repositorio, sede, datos.horario_id)
@@ -480,6 +485,7 @@ def asignar_horario_laboral(datos, usuario=None, repositorio=None, confirmar_cam
     return {"mensaje": f"Horario laboral confirmado para {len(personas)} personas."}
 
 
+# guarda tramos semanales y asignaciones
 def guardar_semana_laboral(datos, usuario, repositorio):
     from .esquemas import DatosAsignacionLaboral
     administrador(usuario)
@@ -531,6 +537,7 @@ def guardar_semana_laboral(datos, usuario, repositorio):
     return {"id": resultado["id"], "mensaje": mensaje}
 
 
+# retira el horario y conserva asistencias previas
 def eliminar_horario(identificador: int, usuario: Usuario = None, repositorio: RepositorioGestion = None):
     administrador(usuario)
     horario = repositorio.bloquear_horario(identificador)
@@ -572,6 +579,7 @@ def intervalo(repositorio, usuario, desde, hasta):
     return (sede, zona, inicio, fin)
 
 
+# combina tramos y marcados para construir el diario
 def filas_diarias(repositorio, usuario, desde, hasta, persona_id=None, solo_marcados=False):
     sede, zona, inicio, fin = intervalo(repositorio, usuario, desde, hasta)
     personas = (repositorio.personas_con_marcados(sede, inicio, fin)
@@ -773,6 +781,7 @@ def consultar_resumen(
     }
 
 
+# guarda un marcado manual con responsable y motivo
 def registrar_manual(
     datos: DatosManual, usuario: Usuario = None, repositorio: RepositorioGestion = None
 ):
@@ -866,6 +875,7 @@ def consultar_incidencias(desde, hasta, usuario=None, repositorio=None):
     return resultados
 
 
+# registra la justificacion con permiso de administrador
 def crear_justificacion(
     datos: DatosJustificacion,
     usuario: Usuario = None,
@@ -1071,6 +1081,7 @@ def consultar_expediente(
     }
 
 
+# estima importes docentes segun asistencia
 def consultar_preplanilla(
     desde: date,
     hasta: date,

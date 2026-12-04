@@ -5,6 +5,7 @@ import { join, relative } from "node:path";
 const carpeta = fileURLToPath(new URL("./dist/", import.meta.url));
 const permitidas =
   /\.(?:html|js|css|svg|png|webp|ico|webmanifest|woff2?|txt)$/i;
+// comprueba que la distribucion no publique mapas ni archivos privados
 async function comprobar(directorio) {
   for (const entrada of await readdir(directorio, { withFileTypes: true })) {
     const ruta = join(directorio, entrada.name);

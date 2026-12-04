@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { FileCheck2, RefreshCw, X } from "lucide-react";
 import { consultar } from "./servicio";
 export type Registro = Record<string, any>;
+// consulta datos y actualiza la vista ante nuevos marcados
 export function useDatos(
   ruta: string | null,
   revision: number,

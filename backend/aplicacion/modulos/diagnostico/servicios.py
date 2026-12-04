@@ -2,6 +2,7 @@ from ...version import VERSION
 from ...compartido.errores import FalloPersistencia
 
 
+# construye respuestas de salud para operacion
 def consultar_salud():
     return {"estado": "disponible", "aplicacion": "FyM Pass", "version": VERSION}
 

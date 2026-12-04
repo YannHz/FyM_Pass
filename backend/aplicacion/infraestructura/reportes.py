@@ -7,6 +7,7 @@ from .reporte_asistencia import (
 )
 
 
+# filas calculadas -> archivo excel descargable
 def construir_excel(filas, tipo, detalle=None, desde=None, hasta=None, filtros=""):
     if tipo == "asistencia":
         return construir_reporte_asistencia(filas, desde, hasta, filtros)

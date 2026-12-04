@@ -28,6 +28,7 @@ self.addEventListener("activate", (evento) => {
       .then(() => self.clients.claim()),
   );
 });
+// guarda recursos publicos para abrir la web instalada sin cachear datos privados
 self.addEventListener("fetch", (evento) => {
   const peticion = evento.request;
   const direccion = new URL(peticion.url);

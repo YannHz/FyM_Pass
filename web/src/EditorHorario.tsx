@@ -39,6 +39,7 @@ export function resumenHorario(tramos: Tramo[] = []) {
   );
 }
 
+// edita dias horas y personas de un horario laboral
 export function EditorHorario({
   tramos,
   cambiar,

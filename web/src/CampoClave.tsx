@@ -12,6 +12,7 @@ type Propiedades = {
   enfocar?: boolean;
 };
 
+// campo de clave con control para mostrar el texto
 export function CampoClave({
   id, nombre, etiqueta, valor, alCambiar, autocompletar,
   deshabilitado = false, longitudMinima, enfocar = false,

@@ -15,6 +15,7 @@ type Marcado = {
   resultado: string;
   modalidad: string;
 };
+// administra apertura pausa y acceso al puesto
 export function ControlAsistencia() {
   const [punto, establecerPunto] = useState<Punto | null>(null);
   const [marcados, establecerMarcados] = useState<Marcado[]>([]);

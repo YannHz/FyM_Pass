@@ -7,6 +7,7 @@ from ..modulos.acceso import servicios
 from ..modulos.acceso.repositorio import RepositorioAcceso
 
 
+# abre una sesion sql por peticion y la cierra al terminar
 def obtener_base_datos():
     with Session(motor) as base:
         yield base
@@ -41,6 +42,7 @@ async def limitar_intentos(request: Request, base: Session = Depends(obtener_bas
 
 
 def obtener_usuario(request: Request, base: Session = Depends(obtener_base_datos)):
+    # cookie de sesion -> servicio de acceso -> usuario autorizado
     usuario = servicios.obtener_usuario(
         request.cookies.get("fym_sesion"), RepositorioAcceso(base)
     )

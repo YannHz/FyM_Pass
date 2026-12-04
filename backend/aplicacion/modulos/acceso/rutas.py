@@ -16,6 +16,7 @@ from .esquemas import Credenciales, CambioClave
 rutas = APIRouter(prefix="/api", tags=["Acceso"])
 
 
+# cambia la clave y entrega una cookie de sesion nueva
 @rutas.post("/acceso/cambiar-clave", dependencies=[Depends(validar_peticion), Depends(limitar_intentos)])
 def cambiar_clave(datos: CambioClave, respuesta: Response, request: Request,
                   usuario: Usuario = Depends(obtener_usuario),

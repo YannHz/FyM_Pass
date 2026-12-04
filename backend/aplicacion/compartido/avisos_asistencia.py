@@ -9,6 +9,7 @@ _esperas = {}
 _inicio = uuid4().hex
 
 
+# despierta consultas abiertas cuando cambia la asistencia
 def notificar_marcado(sede_id):
     with _cerrojo:
         _versiones[sede_id] = _versiones.get(sede_id, 0) + 1
@@ -25,6 +26,7 @@ def despertar(aviso):
         aviso.set_result(None)
 
 
+# espera un cambio de version o termina por tiempo limite
 async def esperar_marcado(sede_id, version):
     bucle = asyncio.get_running_loop()
     aviso = bucle.create_future()

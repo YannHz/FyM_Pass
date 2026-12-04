@@ -21,9 +21,9 @@ El acceso administrativo a la protección de cuentas y carnets exige permiso de 
 | RF-11 | Crear, editar, asignar y retirar horarios semanales desde la fecha elegida, incluida la fecha actual cuando la persona no tenga marcados ese día, sin alterar la asistencia histórica. |
 | RF-12 | Configurar tolerancias por rol y reglas de asistencia de la sede. |
 | RF-13 | Consultar el resumen y el registro diario de asistencia. |
-| RF-14 | Registrar manualmente una entrada del día con motivo y responsable. |
-| RF-15 | Consultar incidencias y registrar justificaciones de faltas o tardanzas. |
-| RF-16 | Restringir la creación y resolución de justificaciones al administrador. |
+| RF-14 | Registrar manualmente una entrada del día, identificando al responsable. |
+| RF-15 | Permitir al personal encargado consultar incidencias de faltas y tardanzas. |
+| RF-16 | Permitir únicamente al administrador registrar y resolver justificaciones de faltas o tardanzas. |
 | RF-17 | Consultar el expediente de asistencia y el historial de marcados. |
 | RF-18 | Generar reportes de asistencia y exportarlos a Excel. |
 | RF-19 | Calcular y exportar una preplanilla docente estimada. |
@@ -38,7 +38,7 @@ El acceso administrativo a la protección de cuentas y carnets exige permiso de 
 | --- | --- |
 | RNF-01 | La aplicación debe funcionar desde navegadores de escritorio y móviles como PWA. |
 | RNF-02 | La interfaz debe adaptarse a distintos tamaños de pantalla y mantener textos legibles. |
-| RNF-03 | El acceso público debe utilizar HTTPS; las cookies de sesión deben protegerse. |
+| RNF-03 | El acceso público del sistema utiliza HTTPS; las cookies de sesión deben protegerse. |
 | RNF-04 | Las contraseñas deben almacenarse como hashes, sin guardar el texto original. |
 | RNF-05 | La autorización debe validarse en el servidor para cada operación protegida. |
 | RNF-06 | El registro de asistencia debe requerir conexión con el servidor para su validación. |

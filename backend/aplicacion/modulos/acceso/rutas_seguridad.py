@@ -19,6 +19,7 @@ from . import repositorio_seguridad as implementacion
 
 rutas_seguridad = APIRouter(prefix="/api/seguridad", tags=["Seguridad"])
 
+# peticiones de seguridad -> verificacion y cambios de cuenta
 @rutas_seguridad.get('/estado')
 def estado(usuario=Depends(obtener_usuario), base: Session=Depends(obtener_base_datos)):
     return implementacion.estado(**locals())

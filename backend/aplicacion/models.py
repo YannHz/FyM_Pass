@@ -4,6 +4,7 @@ from sqlalchemy import Numeric, Text, Boolean, CheckConstraint, Date, DateTime, 
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
+# obtiene la hora utc usada en los registros
 def obtener_hora_utc():
     return datetime.now(timezone.utc).replace(tzinfo=None)
 

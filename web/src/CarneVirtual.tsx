@@ -12,6 +12,7 @@ const LectorCamara = lazy(() =>
   import("./LectorCamara").then((modulo) => ({ default: modulo.LectorCamara })),
 );
 import { SonidoAsistencia } from "./SonidoAsistencia";
+// consulta el carnet y lee el qr del puesto
 export function CarneVirtual() {
   const [revision, establecerRevision] = useState(0);
   useEffect(() => {

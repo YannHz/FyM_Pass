@@ -2,6 +2,7 @@ import type { Confirmacion } from "./servicio";
 
 export type TipoSonido = "entrada" | "salida" | "repetido" | "rechazado";
 
+// asigna el tipo de aviso sonoro segun el resultado del marcado
 export function clasificarSonido(evento: Confirmacion): TipoSonido {
   if (evento.repetido || /ya est[áa].*registrad/i.test(evento.resultado))
     return "repetido";

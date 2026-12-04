@@ -1,6 +1,7 @@
 from pydantic import BaseModel, Field
 
 
+# valida usuario clave y preferencia de sesion al iniciar
 class Credenciales(BaseModel):
     usuario: str = Field(min_length=1, max_length=80)
     clave: str = Field(min_length=1, max_length=256)

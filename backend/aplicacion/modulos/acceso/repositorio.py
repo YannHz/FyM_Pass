@@ -4,6 +4,7 @@ from ...seguridad import resumir_token
 from ...compartido.repositorio import RepositorioBase
 
 
+# consulta cuentas y sesiones para el servicio de acceso
 class RepositorioAcceso(RepositorioBase):
 
     def bloquear_usuario(self, usuario):

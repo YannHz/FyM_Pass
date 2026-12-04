@@ -26,6 +26,7 @@ function fechaLarga(fecha: string) {
     timeZone: "UTC",
   }).format(new Date(fecha + "T12:00:00Z"));
 }
+// muestra tolerancias y reglas editables de la sede
 export function ToleranciasReglas({
   catalogo,
   editar,
@@ -137,7 +138,7 @@ export function ToleranciasReglas({
               <strong>{reglas.limite_ausencia_minutos} minutos después</strong>
               <p>
                 Desde la entrada prevista, si hay horario y aún no existe un
-                marcado. Una entrada posterior sigue registrándose.
+                marcado. Una entrada posterior al límite se rechaza.
               </p>
             </div>
           </div>

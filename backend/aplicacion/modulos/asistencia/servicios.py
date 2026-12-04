@@ -30,6 +30,7 @@ def identidad(repositorio: RepositorioAsistencia, persona: Persona):
     }
 
 
+# verifica puesto sede y encargado antes de aceptar lecturas
 def comprobar_puesto(repositorio: RepositorioAsistencia, puesto: PuestoAbierto):
     punto = repositorio.obtener_punto_asistencia(puesto.punto_id)
     sede = repositorio.obtener_sede(punto.sede_id)
@@ -82,6 +83,7 @@ def consultar_punto(usuario: Usuario = None, repositorio: RepositorioAsistencia 
     }
 
 
+# crea un acceso independiente para el encargado actual
 def abrir_puesto(
     datos: OpcionesPunto,
     usuario: Usuario = None,
@@ -107,6 +109,7 @@ def abrir_puesto(
     return {"token_puesto": token}
 
 
+# cierra solo los puestos del encargado actual
 def pausar_puesto(usuario: Usuario = None, repositorio: RepositorioAsistencia = None):
     punto = obtener_punto_encargado(repositorio, usuario)
     repositorio.bloquear_punto(punto)
@@ -115,6 +118,7 @@ def pausar_puesto(usuario: Usuario = None, repositorio: RepositorioAsistencia = 
     return {"mensaje": "Tu puesto está pausado. Ábrelo nuevamente para reanudar."}
 
 
+# genera el qr temporal mostrado en el puesto
 def consultar_estado_puesto(
     puesto: PuestoAbierto = None, repositorio: RepositorioAsistencia = None
 ):
@@ -130,6 +134,7 @@ def consultar_estado_puesto(
     }
 
 
+# firma el qr del carnet vigente
 def consultar_carne(usuario: Usuario = None, repositorio: RepositorioAsistencia = None):
     persona = repositorio.obtener_persona(usuario.persona_id)
     valor = f"fym:carne:{persona.id}:{persona.version_carne}"
@@ -155,6 +160,7 @@ def formato_evento(repositorio: RepositorioAsistencia, evento: EventoPuesto):
     }
 
 
+# entrega lecturas posteriores al cursor recibido
 def consultar_eventos(
     despues: int = 0,
     puesto: PuestoAbierto = None,
@@ -164,6 +170,7 @@ def consultar_eventos(
     return [formato_evento(repositorio, evento) for evento in eventos]
 
 
+# compara hora de entrada horario y tolerancia
 def evaluar_entrada(
     repositorio: RepositorioAsistencia, persona: Persona, ahora: datetime
 ):
@@ -191,6 +198,7 @@ def registrar_lectura(
     modalidad: str,
     rechazo: str | None = None,
 ):
+    # una lectura repetida devuelve el mismo evento sin duplicar el marcado
     puesto = repositorio.bloquear_puesto(puesto)
     punto = comprobar_puesto(repositorio, puesto)
     if (
@@ -315,6 +323,7 @@ def registrar_lectura(
     return formato_evento(repositorio, evento)
 
 
+# valida el carnet escaneado en el puesto
 def leer_carne(
     datos: LecturaQR,
     puesto: PuestoAbierto = None,
@@ -334,6 +343,7 @@ def leer_carne(
     )
 
 
+# valida el qr del puesto leido desde el telefono
 def marcar_desde_movil(
     datos: LecturaQR, usuario: Usuario = None, repositorio: RepositorioAsistencia = None
 ):

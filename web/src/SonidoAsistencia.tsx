@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import type { Confirmacion } from "./servicio";
 import { clasificarSonido, emitirSonido, prepararSonido } from "./sonidos";
 
+// reproduce avisos del resultado de cada marcado
 export function SonidoAsistencia({ evento }: { evento: Confirmacion | null }) {
   const ultimo = useRef<Confirmacion | null>(null);
   useEffect(() => {

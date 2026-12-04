@@ -2,6 +2,7 @@ import unicodedata
 from .errores import ErrorAplicacion
 
 
+# quita tildes y caracteres no alfabeticos antes de formar el usuario
 def normalizar_nombre(valor):
     return "".join(letra for letra in unicodedata.normalize("NFKD", valor.lower())
                    if letra.isascii() and letra.isalpha())

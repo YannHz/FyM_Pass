@@ -132,6 +132,7 @@ function DetalleDocente({
     </Dialogo>
   );
 }
+// calcula y presenta la preplanilla estimada docente
 export function PreplanillaDocente({
   filas,
   desde,
