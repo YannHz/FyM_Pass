@@ -186,7 +186,7 @@ export function ControlAsistencia() {
         </p>
       </section>
       <section className="panel">
-        <h2>Últimos marcados</h2>
+        <h2>Marcados de hoy</h2>
         <p className="nota">
           Los horarios y tolerancias se consultan según cada persona y su rol.
         </p>
@@ -202,7 +202,7 @@ export function ControlAsistencia() {
                   <th>Persona</th>
                   <th>Rol</th>
                   <th>Movimiento</th>
-                  <th>Fecha y hora</th>
+                  <th>Hora</th>
                   <th>Resultado</th>
                 </tr>
               </thead>
@@ -212,14 +212,7 @@ export function ControlAsistencia() {
                     <td>{marcado.persona.nombre}</td>
                     <td>{marcado.persona.rol}</td>
                     <td>{marcado.tipo === "entrada" ? "Entrada" : "Salida"}</td>
-                    <td>
-                      {new Intl.DateTimeFormat("es-PE", {
-                        timeZone: "America/Lima",
-                        day: "2-digit",
-                        month: "2-digit",
-                      }).format(new Date(marcado.hora))}{" "}
-                      · {horaLocal(marcado.hora)}
-                    </td>
+                    <td>{horaLocal(marcado.hora)}</td>
                     <td>{marcado.resultado}</td>
                   </tr>
                 ))}
@@ -228,7 +221,7 @@ export function ControlAsistencia() {
           </div>
         ) : (
           <p>
-            Todavía no hay marcados. Los registros aparecerán conforme se marque
+            Todavía no hay marcados hoy. Los registros aparecerán conforme se marque
             la asistencia.
           </p>
         )}

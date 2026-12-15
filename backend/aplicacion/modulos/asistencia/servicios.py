@@ -20,8 +20,8 @@ from ...compartido.errores import ErrorAplicacion
 from .esquemas import OpcionesPunto, LecturaQR
 
 
-def identidad(repositorio: RepositorioAsistencia, persona: Persona):
-    rol = repositorio.obtener_rol(persona.rol_id)
+def identidad(repositorio: RepositorioAsistencia, persona: Persona, rol=None):
+    rol = rol or repositorio.obtener_rol(persona.rol_id)
     return {
         "nombre": f"{persona.nombres} {persona.apellidos}",
         "rol": rol.nombre,
@@ -382,17 +382,22 @@ def consultar_marcados(
     usuario: Usuario = None, repositorio: RepositorioAsistencia = None
 ):
     persona = repositorio.obtener_persona(usuario.persona_id)
-    filas = repositorio.ultimos_marcados_de_sede(persona)
+    sede = repositorio.obtener_sede(persona.sede_id)
+    zona = ZoneInfo(sede.zona_horaria)
+    hoy = obtener_hora_utc().replace(tzinfo=timezone.utc).astimezone(zona).date()
+    inicio = datetime.combine(hoy, datetime.min.time(), zona).astimezone(timezone.utc).replace(tzinfo=None)
+    fin = datetime.combine(hoy + timedelta(days=1), datetime.min.time(), zona).astimezone(timezone.utc).replace(tzinfo=None)
+    filas = repositorio.ultimos_marcados_de_sede(persona, inicio, fin)
     return [
         {
             "id": marcado.id,
-            "persona": identidad(repositorio, sujeto),
+            "persona": identidad(repositorio, sujeto, rol),
             "tipo": marcado.tipo,
             "hora": marcado.ocurrido_en.replace(tzinfo=timezone.utc).isoformat(),
             "resultado": resultado or "Registrado",
             "modalidad": marcado.modalidad,
         }
-        for marcado, sujeto, resultado in filas
+        for marcado, sujeto, rol, resultado in filas
     ]
 
 

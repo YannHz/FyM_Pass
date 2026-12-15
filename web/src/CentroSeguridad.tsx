@@ -3,9 +3,13 @@ import { consultar } from "./servicio";
 import { CambiarClaveInicial } from "./CambiarClaveInicial";
 import { Dialogo } from "./componentesGestion";
 import { CampoClave } from "./CampoClave";
+import { SelectorFiltro } from "./SelectorFiltro";
 import "./Seguridad.css";
 
 type Datos = Record<string, any>;
+function normalizarBusqueda(valor: string) {
+  return valor.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es");
+}
 // presenta sesiones y acciones de proteccion de cuenta
 export function CentroSeguridad({
   alVolver,
@@ -29,6 +33,7 @@ export function CentroSeguridad({
   const [alertas, cambiarAlertas] = useState<Datos[]>([]);
   const [personas, cambiarPersonas] = useState<Datos[]>([]);
   const [persona, cambiarPersona] = useState("");
+  const [busquedaPersona, cambiarBusquedaPersona] = useState("");
   const [mensaje, cambiarMensaje] = useState(""),
     [error, cambiarError] = useState("");
   const [ocupado, cambiarOcupado] = useState(false);
@@ -88,6 +93,10 @@ export function CentroSeguridad({
       cambiarOcupado(false);
     }
   }
+  const busquedaNormalizada = normalizarBusqueda(busquedaPersona.trim());
+  const personasFiltradas = busquedaNormalizada
+    ? personas.filter((p) => p.activa && normalizarBusqueda(`${p.nombre} ${p.codigo}`).includes(busquedaNormalizada))
+    : [];
   if (cambiarClave)
     return (
       <CambiarClaveInicial
@@ -165,23 +174,39 @@ export function CentroSeguridad({
             {estado.administrador && (
               <section className="panel">
                 <h2>Protección de cuentas y carnets</h2>
-                <label>
-                  Persona
-                  <select
-                    value={persona}
+                <div className="selector-persona-seguridad">
+                  <label htmlFor="buscar-persona-seguridad">Buscar persona</label>
+                  <input
+                    id="buscar-persona-seguridad"
+                    type="search"
+                    placeholder="Nombre o DNI"
+                    autoComplete="off"
+                    spellCheck={false}
+                    value={busquedaPersona}
                     onChange={(e) => {
-                      cambiarPersona(e.target.value);
+                      cambiarBusquedaPersona(e.target.value);
+                      cambiarPersona("");
                       cambiarTemporal(null);
                     }}
-                  >
-                    <option value="">Selecciona una persona</option>
-                    {personas.filter(p => p.activa).map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.nombre} · {p.codigo}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                  />
+                  <label htmlFor="persona-seguridad">Persona</label>
+                  <SelectorFiltro
+                    id="persona-seguridad"
+                    etiqueta="Persona"
+                    valor={persona}
+                    opciones={[
+                      { valor: "", texto: !busquedaNormalizada
+                        ? "Escribe un nombre o DNI para buscar"
+                        : personasFiltradas.length ? "Selecciona una persona" : "No hay coincidencias" },
+                      ...personasFiltradas.map((p) => ({ valor: String(p.id), texto: `${p.nombre} · ${p.codigo}` })),
+                    ]}
+                    alCambiar={(valor) => {
+                      cambiarPersona(valor);
+                      cambiarTemporal(null);
+                    }}
+                    enFormulario
+                  />
+                </div>
                 {persona && personas.find(p => String(p.id) === persona)?.nombre_usuario === estado.usuario &&
                   <p className="nota">Para restablecer tu propia cuenta, utiliza Cambiar mi contraseña. Puedes renovar tu carnet aquí.</p>}
                 <p>

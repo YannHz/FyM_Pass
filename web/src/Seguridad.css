@@ -3,6 +3,10 @@
 .centro-seguridad > header > div { flex:1 1 360px; }
 .formulario-seguridad { display:grid; gap:16px; max-width:520px; margin-block:20px; }
 .formulario-seguridad label { display:grid; gap:8px; }
+.selector-persona-seguridad { display:grid; gap:10px; margin-block:16px 20px; }
+.selector-persona-seguridad label:not(:first-child) { margin-top:12px; }
+.selector-persona-seguridad .selector-filtro { width:100%; }
+.selector-persona-seguridad .selector-filtro .selector-filtro-control { border-radius:16px; }
 .acciones-seguridad { display:flex; gap:12px; flex-wrap:wrap; margin:20px 0; }
 .paginacion-auditoria { display:flex; gap:12px; flex-wrap:wrap; margin-block:20px 0; }
 .lista-sesiones,.lista-auditoria { padding:0; list-style:none; }

@@ -1058,17 +1058,29 @@ summary:focus-visible {
 }
 
 .campo-clave {
-  position: relative;
+  display: grid;
+  align-items: center;
 }
 
 .campo-clave input {
-  padding-right: 100px;
+  grid-area: 1 / 1;
+  padding-right: 62px;
 }
 
-.campo-clave button {
-  position: absolute;
-  width: auto;
-  font-size: 13px;
+.campo-clave .boton-visibilidad-clave {
+  grid-area: 1 / 1;
+  justify-self: end;
+  position: relative;
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  min-height: 48px;
+  padding: 0;
+  margin-right: 5px;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  transform: none;
 }
 
 .ingresar {
@@ -2029,11 +2041,6 @@ small,
   min-height: 54px;
   border-radius: 18px;
   font-size: 1rem;
-}
-
-.campo-clave button {
-  top: 5px;
-  right: 5px;
 }
 
 .ingresar {
@@ -4194,6 +4201,36 @@ button:focus-visible {
   font-size: 14px !important;
   margin: 0 0 12px !important;
   line-height: 1.55;
+}
+
+.pasos-instalacion-ios {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 0 0 12px;
+  list-style: none;
+}
+
+.pasos-instalacion-ios li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+}
+
+.pasos-instalacion-ios li > span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--suave);
+  color: var(--acento-texto);
+  font-weight: 700;
+}
+
+.instalar-aplicacion .pasos-instalacion-ios p {
+  margin: 4px 0 0 !important;
 }
 
 .instalar-aplicacion small {

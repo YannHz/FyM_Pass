@@ -2,6 +2,7 @@ from datetime import timedelta
 from sqlalchemy import select, update
 from ...models import (
     Persona,
+    Rol,
     Usuario,
     ToleranciaRol,
     PuntoAsistencia,
@@ -128,13 +129,17 @@ class RepositorioAsistencia(RepositorioBase):
             select(EventoPuesto).where(EventoPuesto.marcado_id == ultimo.id)
         )
 
-    def ultimos_marcados_de_sede(self, persona):
+    def ultimos_marcados_de_sede(self, persona, inicio, fin):
         return self._base.execute(
-            select(Marcado, Persona, EventoPuesto.resultado)
+            select(Marcado, Persona, Rol, EventoPuesto.resultado)
             .join(Persona, Marcado.persona_id == Persona.id)
+            .join(Rol, Persona.rol_id == Rol.id)
             .join(PuntoAsistencia, Marcado.punto_id == PuntoAsistencia.id)
             .outerjoin(EventoPuesto, EventoPuesto.marcado_id == Marcado.id)
-            .where(PuntoAsistencia.sede_id == persona.sede_id)
-            .order_by(Marcado.id.desc())
-            .limit(30)
+            .where(
+                PuntoAsistencia.sede_id == persona.sede_id,
+                Marcado.ocurrido_en >= inicio,
+                Marcado.ocurrido_en < fin,
+            )
+            .order_by(Marcado.ocurrido_en.desc(), Marcado.id.desc())
         ).all()

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 
 type Propiedades = {
   id: string;
@@ -35,13 +36,13 @@ export function CampoClave({
     />
     <button
       type="button"
-      className="boton-texto"
+      className="boton-texto boton-visibilidad-clave"
       aria-pressed={visible}
       aria-label={`${visible ? "Ocultar" : "Mostrar"} ${etiqueta}`}
       onClick={() => establecerVisible(actual => !actual)}
       disabled={deshabilitado}
     >
-      {visible ? "Ocultar" : "Mostrar"}
+      {visible ? <Eye size={20} aria-hidden="true" /> : <EyeOff size={20} aria-hidden="true" />}
     </button>
   </div>;
 }
