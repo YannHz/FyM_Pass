@@ -241,7 +241,18 @@ def registrar_lectura(
         if ultimo and (ahora - ultimo.ocurrido_en).total_seconds() < 10:
             evento_previo = repositorio.evento_del_marcado(ultimo)
             if evento_previo:
-                return {**formato_evento(repositorio, evento_previo), "repetido": True}
+                evento = EventoPuesto(
+                    puesto_id=puesto.id,
+                    persona_id=persona.id,
+                    identificador_evento=str(datos.identificador_evento),
+                    tipo=ultimo.tipo,
+                    ocurrido_en=ahora,
+                    resultado="La asistencia ya fue marcada",
+                    aceptado=False,
+                )
+                repositorio.agregar(evento)
+                repositorio.confirmar()
+                return formato_evento(repositorio, evento)
         if ultimo and (not rol.requiere_salida or ultimo.tipo == "salida"):
             rechazo = (
                 "La asistencia de hoy ya está registrada"

@@ -96,9 +96,11 @@ export function Aplicacion() {
     window.addEventListener("fym-clave-pendiente", cambiar);
     return () => { window.removeEventListener("fym-clave-pendiente", cambiar); };
   }, []);
-  function mostrarDestino(datos: Usuario) {
+  function mostrarDestino(datos: Usuario, permisoAnterior?: string) {
     establecerUsuario(datos);
-    if (window.location.pathname !== "/mi-carne")
+    if (permisoAnterior && permisoAnterior !== datos.permiso) {
+      window.history.replaceState(null, "", datos.debe_cambiar_clave ? "/cambiar-clave" : datos.destino);
+    } else if (window.location.pathname !== "/mi-carne")
       window.history.replaceState(
         null,
         "",
@@ -128,6 +130,32 @@ export function Aplicacion() {
       .finally(() => establecerCargando(false));
   }, []);
   useEffect(() => {
+    if (!usuario || caducada) return;
+    let vigente = true;
+    const comprobarAcceso = async () => {
+      if (document.hidden) return;
+      try {
+        const respuesta = await fetch("/api/acceso/actual", { credentials: "same-origin", cache: "no-store" });
+        if (!vigente) return;
+        if (respuesta.status === 401) {
+          window.dispatchEvent(new Event("fym-sesion-caducada"));
+        } else if (respuesta.ok) {
+          const actual = await respuesta.json() as Usuario;
+          if (vigente && actual.permiso !== usuario.permiso) mostrarDestino(actual, usuario.permiso);
+        }
+      } catch { /* otras consultas informan los problemas de conexion */ }
+    };
+    const intervalo = setInterval(() => void comprobarAcceso(), 30000);
+    window.addEventListener("focus", comprobarAcceso);
+    document.addEventListener("visibilitychange", comprobarAcceso);
+    return () => {
+      vigente = false;
+      clearInterval(intervalo);
+      window.removeEventListener("focus", comprobarAcceso);
+      document.removeEventListener("visibilitychange", comprobarAcceso);
+    };
+  }, [usuario?.id, usuario?.permiso, caducada]);
+  useEffect(() => {
     const caducar = () => {
       if (caducada) return;
       establecerCaducada(true);
@@ -154,7 +182,7 @@ export function Aplicacion() {
       establecerMantenerSesion(false);
 
       if (caducada) {
-        establecerUsuario(datos);
+        mostrarDestino(datos, usuario?.permiso);
         establecerCaducada(false);
         window.dispatchEvent(new Event("fym-sesion-renovada"));
       } else mostrarDestino(datos);
@@ -343,7 +371,7 @@ export function Aplicacion() {
       )}
       {caducada && (
         <Dialogo
-          titulo="Tu sesión caducó"
+          titulo="Vuelve a iniciar sesión"
           cerrar={() => {
             establecerUsuario(null);
             establecerCaducada(false);
@@ -353,8 +381,8 @@ export function Aplicacion() {
         >
           <form className="formulario-gestion formulario-renovar-sesion" onSubmit={iniciarSesion}>
             <p>
-              Vuelve a entrar como {usuario.usuario} para continuar. Tus cambios
-              sin guardar permanecen en esta ventana.
+              Entra como {usuario.usuario} para continuar. Si cambiaron tus permisos,
+              se abrirá el espacio que te corresponde.
             </p>
             <label htmlFor="clave-renovar">Contraseña</label>
             <CampoClave id="clave-renovar" nombre="password" etiqueta="contraseña" valor={clave}

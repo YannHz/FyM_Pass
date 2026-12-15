@@ -1,5 +1,5 @@
 from datetime import timedelta
-from sqlalchemy import or_, select, update
+from sqlalchemy import select, update
 from ...models import (
     Persona,
     Usuario,
@@ -66,21 +66,10 @@ class RepositorioAsistencia(RepositorioBase):
         )
 
     def eventos_recientes(self, despues, hora_consulta, puesto):
-        sede_id = (
-            select(PuntoAsistencia.sede_id)
-            .where(PuntoAsistencia.id == puesto.punto_id)
-            .scalar_subquery()
-        )
         return self._base.scalars(
             select(EventoPuesto)
-            .join(PuestoAbierto, EventoPuesto.puesto_id == PuestoAbierto.id)
-            .join(PuntoAsistencia, PuestoAbierto.punto_id == PuntoAsistencia.id)
             .where(
-                PuntoAsistencia.sede_id == sede_id,
-                or_(
-                    EventoPuesto.puesto_id == puesto.id,
-                    EventoPuesto.aceptado.is_(True),
-                ),
+                EventoPuesto.puesto_id == puesto.id,
                 EventoPuesto.id > despues,
                 EventoPuesto.ocurrido_en > hora_consulta - timedelta(minutes=2),
             )

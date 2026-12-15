@@ -504,7 +504,6 @@ def guardar_semana_laboral(datos, usuario, repositorio):
         if datos.horario_id is not None:
             for asignacion in repositorio.asignaciones_del_horario(datos.horario_id):
                 if (asignacion.persona_id in seleccionados
-                    or asignacion.vigente_desde > datos.vigente_desde
                     or (asignacion.vigente_hasta is not None
                         and asignacion.vigente_hasta < datos.vigente_desde)):
                     continue
@@ -525,6 +524,9 @@ def guardar_semana_laboral(datos, usuario, repositorio):
             asignar_horario_laboral(DatosAsignacionLaboral(
                 persona_ids=persona_ids, horario_id=resultado["id"], vigente_desde=datos.vigente_desde,
             ), usuario, repositorio, confirmar_cambios=False)
+        if datos.horario_id is not None and resultado["id"] != datos.horario_id:
+            # conserva la version anterior para consultas historicas
+            repositorio.bloquear_horario(datos.horario_id).activo = False
         confirmar(repositorio)
     except Exception:
         repositorio.revertir()
