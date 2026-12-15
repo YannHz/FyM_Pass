@@ -19,27 +19,58 @@ if (
   "serviceWorker" in navigator &&
   window.isSecureContext
 ) {
-  window.addEventListener("load", () => {
-    void navigator.serviceWorker
-      .register("/service-worker.js", { updateViaCache: "none" })
-      .catch(() => {});
-  });
-  // aviso de version nueva: el usuario decide, no se recarga en medio de un guardado
-  let preparada = false;
-  navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (!navigator.serviceWorker.controller || preparada) return;
-    preparada = true;
-    const aviso = document.createElement("div");
+  let registro: ServiceWorkerRegistration | null = null;
+  let controladorAnterior = navigator.serviceWorker.controller;
+  let recargarAlActualizar = false;
+  let aviso: HTMLDivElement | null = null;
+  const mostrarAviso = () => {
+    if (aviso) return;
+    aviso = document.createElement("div");
     aviso.className = "aviso-actualizacion";
     aviso.setAttribute("role", "status");
     const texto = document.createElement("span");
-    texto.textContent = "FyM Pass se actualizó.";
+    texto.textContent = "Hay una nueva versión de FyM Pass.";
     const boton = document.createElement("button");
     boton.type = "button";
-    boton.textContent = "Recargar ahora";
-    boton.addEventListener("click", () => location.reload());
+    boton.textContent = "Actualizar ahora";
+    boton.addEventListener("click", () => {
+      if (registro?.waiting) {
+        recargarAlActualizar = true;
+        boton.disabled = true;
+        registro.waiting.postMessage({ tipo: "activar" });
+      } else location.reload();
+    });
     aviso.replaceChildren(texto, boton);
     document.body.append(aviso);
+  };
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    const controladorActual = navigator.serviceWorker.controller;
+    const versionAnterior = controladorAnterior !== null;
+    controladorAnterior = controladorActual;
+    if (!controladorActual || !versionAnterior) return;
+    if (recargarAlActualizar) location.reload();
+    else mostrarAviso();
+  });
+  window.addEventListener("load", () => {
+    void navigator.serviceWorker
+      .register("/service-worker.js", { updateViaCache: "none" })
+      .then((nuevoRegistro) => {
+        registro = nuevoRegistro;
+        const observarInstalacion = () => {
+          const instalando = nuevoRegistro.installing;
+          if (!instalando) return;
+          const comprobarEstado = () => {
+            if (instalando.state === "installed" && navigator.serviceWorker.controller)
+              mostrarAviso();
+          };
+          instalando.addEventListener("statechange", comprobarEstado);
+          comprobarEstado();
+        };
+        if (nuevoRegistro.waiting && navigator.serviceWorker.controller) mostrarAviso();
+        nuevoRegistro.addEventListener("updatefound", observarInstalacion);
+        observarInstalacion();
+      })
+      .catch(() => {});
   });
 }
 

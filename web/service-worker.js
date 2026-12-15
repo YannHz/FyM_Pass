@@ -4,12 +4,12 @@ const nombreCache = `fym-publico-${VERSION}`;
 self.addEventListener("install", (evento) => {
   evento.waitUntil(
     caches.open(nombreCache).then((cache) =>
-      cache.addAll(ARCHIVOS).then(() => {
-        // activa la version nueva sin esperar a que se cierren las pestanas
-        return self.skipWaiting();
-      }),
+      cache.addAll(ARCHIVOS),
     ),
   );
+});
+self.addEventListener("message", (evento) => {
+  if (evento.data?.tipo === "activar") evento.waitUntil(self.skipWaiting());
 });
 self.addEventListener("activate", (evento) => {
   evento.waitUntil(
