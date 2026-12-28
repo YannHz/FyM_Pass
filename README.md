@@ -1,20 +1,20 @@
 # FyM Pass
 
-FyM Pass es el sistema web de control de asistencia de ingreso del Instituto de Educación Superior Técnica Finney Miller S.A.C. La versión 1.0.0 funciona en navegadores de escritorio y móviles y puede instalarse como aplicación web progresiva (PWA).
+FyM Pass registra la entrada y salida de docentes y personal administrativo del Instituto de Educación Superior Técnica Finney Miller S.A.C. El personal marca con QR y consulta su asistencia; los encargados operan los puestos y la administración gestiona horarios, incidencias y reportes.
 
-Registra una entrada y una salida por jornada para docentes y personal administrativo de la sede principal. Admite varios puestos de asistencia simultáneos con QR dinámico y lectura del carnet por cámara. Incluye consulta de asistencias, horarios laborales, justificaciones, registro manual auditado, reportes y preplanilla estimada. La administración dispone de protección de cuentas y carnets y de una auditoría de seguridad paginada. Las bajas de personas y el retiro de horarios conservan el historial de asistencia. El ingreso al instituto se mantiene separado de la asistencia a clases.
+La versión 1.0.0 funciona en navegadores de escritorio y móviles, puede instalarse como aplicación web (PWA) y atiende la sede principal.
+
+## Flujo de asistencia
+
+![Dos formas de marcar asistencia y recibir la confirmación](docs/flujo-asistencia.svg)
+
+Hay dos modalidades configurables: el puesto lee el QR del carnet o la persona escanea el QR dinámico del puesto desde su móvil. Ambas lecturas llegan a la API, que comprueba el código, el puesto y las reglas de asistencia antes de guardar un marcado. El resultado aparece en el puesto correspondiente y, si se escaneó desde el móvil, también en ese dispositivo. Consulta el [flujo de asistencia](docs/flujo-asistencia.md) y las [funciones por rol](docs/funcionalidades.md).
 
 ## Arquitectura
 
-La aplicación sigue un monolito modular con tres partes:
+![Arquitectura por capas de FyM Pass](docs/arquitectura.svg)
 
-```text
-Navegador / PWA → API FastAPI → MySQL o MariaDB
-```
-
-El frontend está construido con React, TypeScript y Vite. El backend usa FastAPI, SQLAlchemy y PyMySQL. Alembic administra las migraciones de la base de datos. Solo la API accede a la base; las reglas de permisos y las operaciones sensibles se aplican en el servidor. Para el diario y los reportes, el backend recupera las asignaciones y los tramos de horario en bloque por intervalo de consulta.
-
-La PWA permite instalar la interfaz y conservar recursos públicos para la pantalla sin conexión. El registro de asistencia requiere conexión con la API. Los códigos QR se validan en el backend.
+El [frontend](docs/frontend.md) usa React, TypeScript y Vite. Caddy sirve los archivos compilados por HTTPS y dirige las solicitudes `/api/*` al [backend](docs/backend.md). El backend es un monolito modular con FastAPI, SQLAlchemy y PyMySQL; Alembic administra las migraciones. Solo la API accede a MariaDB, comprueba permisos y aplica las reglas del marcado. La PWA puede conservar recursos públicos para mostrar la pantalla sin conexión; marcar asistencia requiere conexión.
 
 ## 🧱 Estructura del backend
 
@@ -22,42 +22,42 @@ La PWA permite instalar la interfaz y conservar recursos públicos para la panta
 backend/
 ├── aplicacion/
 │   ├── main.py                 entrada de la API
-│   ├── config.py               configuración de la aplicación
-│   ├── database.py             conexión con la base de datos
+│   ├── config.py               configuración
+│   ├── database.py             conexión SQL
 │   ├── models.py               modelos de datos
 │   ├── seguridad.py            funciones de seguridad
 │   ├── compartido/             dependencias y lógica compartida
 │   ├── infraestructura/        generación de reportes
 │   └── modulos/
-│       ├── acceso/              autenticación, sesiones y permisos
-│       ├── asistencia/          puestos, carnets y marcados
-│       ├── gestion/             personas, horarios y administración
-│       └── diagnostico/         rutas de salud del servicio
-├── migraciones/versiones/      migraciones Alembic
+│       ├── acceso/              cuentas, sesiones y permisos
+│       ├── asistencia/          puestos, QR y marcados
+│       ├── gestion/             personas, horarios y reportes
+│       └── diagnostico/         rutas de salud
+├── migraciones/versiones/      cambios del esquema con Alembic
 ├── requirements.txt            dependencias Python
 ├── requirements.lock           versiones fijadas
-└── .env.example                nombres de variables sin credenciales
+└── .env.example                variables sin credenciales
 ```
 
-Las migraciones y los modelos definen el esquema de la base de datos. Los datos operativos y los respaldos no forman parte del repositorio.
+Los modelos y las migraciones definen el esquema; los datos operativos y los respaldos quedan fuera del repositorio. Consulta el [modelo de datos](docs/modelo-datos.md).
 
 ## 🎨 Estructura del frontend
 
 ```text
 web/
 ├── src/
-│   ├── App.tsx                 entrada de la interfaz
 │   ├── main.tsx                montaje de React
+│   ├── App.tsx                 acceso y navegación principal
 │   ├── servicio.ts             comunicación con la API
 │   └── *.tsx y *.css           pantallas, componentes y estilos
 ├── public/                    iconos, manifiesto y página sin conexión
-├── pwa.ts                     configuración de la PWA
+├── pwa.ts                     configuración PWA
 ├── service-worker.js          caché de recursos públicos
 ├── vite.config.ts             configuración de Vite
-└── package.json               dependencias y comandos del frontend
+└── package.json               dependencias y comandos web
 ```
 
-La interfaz ofrece vistas distintas según el permiso de cada cuenta: personal, operación de asistencia o administración.
+La interfaz adapta sus secciones al permiso de cada cuenta: personal, operador o administrador.
 
 ## 📦 Requisitos técnicos
 
@@ -69,4 +69,15 @@ La interfaz ofrece vistas distintas según el permiso de cada cuenta: personal, 
 | Frontend | React 19, React DOM, TypeScript, Vite 6 y Tailwind CSS 4 |
 | Interfaz y QR | Lucide React, `qrcode.react` y `@zxing/browser` |
 
-Las dependencias Python se declaran en `backend/requirements.txt` y sus versiones fijadas en `backend/requirements.lock`. Las dependencias web y sus versiones resueltas están en `web/package.json` y `web/package-lock.json`.
+Las dependencias Python están en `backend/requirements.txt` y `backend/requirements.lock`. Las del frontend están en `web/package.json` y `web/package-lock.json`.
+
+## Documentación
+
+| Documento | Contenido |
+| --- | --- |
+| [Funcionalidades](docs/funcionalidades.md) | Funciones y límites de cada rol. |
+| [Flujo de asistencia](docs/flujo-asistencia.md) | Modalidades QR, validación y consulta de marcados. |
+| [Frontend](docs/frontend.md) | Tecnologías, pantallas, comunicación y flujo de la PWA. |
+| [Backend](docs/backend.md) | Tecnologías, módulos, seguridad, persistencia y flujo de una solicitud. |
+| [Modelo de datos](docs/modelo-datos.md) | Entidades, relaciones y reglas de la base de datos. |
+| [Requisitos](docs/requisitos.md) | Requisitos funcionales y no funcionales de la versión 1.0.0. |
